@@ -47,3 +47,16 @@ vTalk=function(){const out=_vTalk0();const c=club();if(S.talk!=='chat'||!c)retur
 const others=(S.members[c.id]||[]).filter(m=>m.status==='member'&&m.id!==me&&firstName(m.id));
 if(others.length)box.parentNode.after(el('div',{class:'row',style:'gap:6px'},el('span',{class:'muted small',text:'Mention:'}),...others.map(m=>el('button',{class:'ghost',style:'min-height:34px;font-size:13px;padding:0 10px',on:{click:()=>{const t=document.getElementById('ch-text');const v=(t.value&&!/\s$/.test(t.value)?t.value+' ':t.value)+'@'+firstName(m.id)+' ';t.value=v;drafts['ch-text']=v;t.focus()}}},'@'+firstName(m.id)))));
 return out};
+// ---------- Goodreads import help (phone-friendly) ----------
+const GR_URL='https://www.goodreads.com/review/import';
+const _vShelves0=vShelves;
+vShelves=function(){const out=_vShelves0();const h=[...out.querySelectorAll('h2')].find(x=>x.textContent==='Import from Goodreads');if(!h)return out;const card=h.parentNode,p=h.nextSibling;
+const step=(n,t)=>el('div',{class:'row',style:'flex-wrap:nowrap;align-items:flex-start;gap:10px'},el('span',{style:'flex:none;width:24px;height:24px;border-radius:12px;background:var(--goldsoft);color:var(--clay);font-weight:700;font-size:13px;display:grid;place-items:center',text:String(n)}),el('span',{class:'small',text:t}));
+const copy=el('button',{class:'link',style:'align-self:flex-start;padding:0;min-height:32px;font-size:13px',on:{click:async e=>{try{await navigator.clipboard.writeText(GR_URL);e.currentTarget.textContent='Link copied. Paste it into Safari.'}catch(err){e.currentTarget.textContent=GR_URL}}}},'Goodreads app opened instead? Copy the link');
+const help=el('div',{class:'stack',style:'gap:10px'},
+el('p',{class:'muted small',style:'margin:0',text:'The Goodreads app can’t export, but their website can, even on your phone. Takes about 2 minutes.'}),
+el('a',{class:'btn',href:GR_URL,target:'_blank',rel:'noopener',style:'display:flex;align-items:center;justify-content:center;text-decoration:none;background:var(--tint);color:var(--plum)'},'1. Open the Goodreads export page'),copy,
+step(2,'Sign in if it asks, then tap Export Library near the top.'),
+step(3,'Wait a minute. When a link that says “Your export from” and today’s date appears, tap it and choose Download. (No link yet? Refresh the page.)'),
+step(4,'Come back here, tap Choose Goodreads file, then Browse → Downloads → goodreads_library_export.csv.'));
+if(p&&p.tagName==='P')p.replaceWith(help);else h.after(help);return out};
