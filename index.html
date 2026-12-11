@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Book Club</title>
+<meta name="description" content="Find a local book club, vote on the next book, keep your shelves and meet up.">
+<meta name="theme-color" content="#2A1729">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Book Club">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+/* VOICE everyday, warm
+   IDEA a pocket club notebook: the shared book, the vote slip, the shelf
+   PICTURE the current book drawn as a cover on the club card
+   COLOUR warm paper ground, plum ink, marigold and terracotta
+   TYPE Bricolage Grotesque + Inter (the look Roman approved in the mock-up)
+   LAYOUT one phone-width column, tab bar fixed at the bottom */
+:root{color-scheme:light dark;--bg:light-dark(#F7F1EA,#1B1519);--card:light-dark(#FFFFFF,#272026);--ink:light-dark(#24201C,#F1E9E1);--soft:light-dark(#6B5E55,#B9ABA2);--line:light-dark(#E6D9CC,#3A3037);--plum:light-dark(#3B1F3A,#E7C6E2);--onplum:light-dark(#FBF4EC,#2A1729);--gold:#E9A23B;--goldsoft:light-dark(#FCE9C8,#4A3519);--tint:light-dark(#F3E8DC,#33292F);--clay:light-dark(#B4572E,#E8996F)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+body{overflow-x:clip}
+.app{max-width:520px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-left,0px)) 110px}
+h1,h2{font-family:'Bricolage Grotesque',Inter,sans-serif;margin:0;color:var(--plum);letter-spacing:-.01em}
+h1{font-size:30px;font-weight:800;line-height:1.1}
+h2{font-size:19px;font-weight:600}
+.kick{font-size:13px;font-weight:600;color:var(--soft)}
+.stack{display:flex;flex-direction:column;gap:14px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.between{justify-content:space-between}
+.card{background:var(--card);border-radius:18px;padding:16px;box-shadow:0 1px 0 var(--line);display:flex;flex-direction:column;gap:10px}
+.muted{color:var(--soft);font-size:14px}
+.small{font-size:13px}
+button,.btn{font:inherit;font-weight:600;font-size:15px;border:0;border-radius:14px;min-height:44px;padding:0 16px;cursor:pointer;background:var(--plum);color:var(--onplum)}
+button.ghost{background:var(--tint);color:var(--plum)}
+button.link{background:none;color:var(--plum);padding:0 4px}
+button:disabled{opacity:.5;cursor:default}
+input,textarea,select{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
+textarea{min-height:72px;resize:vertical}
+label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:var(--soft)}
+.seg{display:grid;gap:4px;background:var(--tint);border-radius:14px;padding:4px}
+.seg button{background:transparent;color:var(--soft);font-size:14px}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--plum)}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:4px 9px;border-radius:999px;background:var(--tint);color:var(--soft)}
+.chip.gold{background:var(--goldsoft);color:var(--clay)}
+.cover{position:relative;flex:none;border-radius:4px 8px 8px 4px;box-shadow:inset 5px 0 0 rgba(0,0,0,.14);display:flex;flex-direction:column;justify-content:space-between;padding:10px;color:#2A1729;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;line-height:1.05;overflow:hidden}
+.hero{background:var(--plum);color:var(--onplum);border-radius:22px;padding:18px;display:flex;gap:16px}
+.hero h2{color:var(--onplum)}
+.bar{height:8px;border-radius:4px;background:var(--tint);overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--plum);border-radius:4px}
+.av{width:40px;height:40px;border-radius:20px;display:grid;place-items:center;color:#fff;font-weight:600;font-size:14px;flex:none}
+.pick{display:flex;gap:12px;align-items:center;text-align:left;width:100%;background:var(--card);color:var(--ink);border:2px solid transparent;border-radius:16px;padding:10px 12px;min-height:72px}
+.pick[aria-pressed=true]{border-color:var(--plum);background:var(--goldsoft)}
+.msg{max-width:82%;display:flex;flex-direction:column;gap:2px}
+.msg span:last-child{padding:9px 12px;border-radius:16px;background:var(--card)}
+.msg.me{align-self:flex-end;text-align:right}
+.msg.me span:last-child{background:var(--plum);color:var(--onplum)}
+.stars button{background:none;color:var(--clay);font-size:24px;padding:0 2px;min-height:40px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav div{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:100%;max-width:520px}
+nav button{background:none;color:var(--soft);font-size:12px;font-weight:500;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0;min-height:60px;border-radius:0}
+nav button[aria-current=page]{color:var(--plum);font-weight:700}
+nav svg{width:22px;height:22px}
+.empty{text-align:center;padding:24px 12px;color:var(--soft)}
+.res{display:flex;gap:12px;align-items:flex-start}
+input[type=range]{padding:0;border:0;accent-color:var(--plum);height:44px;background:none}
+.easy body,.easy input,.easy textarea,.easy button{font-family:'Atkinson Hyperlegible',Inter,sans-serif}
+.easy h1,.easy h2{font-family:'Atkinson Hyperlegible',Inter,sans-serif}
+.pop{animation:pop .8s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes pop{0%{transform:scale(.5) rotate(-10deg);opacity:0}60%{transform:scale(1.08)}100%{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.pop{animation:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<main class="app" id="app"><p class="muted">Opening your book club…</p></main>
+<nav id="nav" hidden><div>
+<button data-tab="club"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Club</button>
+<button data-tab="find"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Find</button>
+<button data-tab="talk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Talk</button>
+<button data-tab="vote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 12 2 2 4-4"/><path d="M5 7c0-1.1.9-2 2-2h10a2 2 0 0 1 2 2v12H5V7Z"/><path d="M22 19H2"/></svg>Vote</button>
+<button data-tab="friends"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a6 6 0 0 1 12 0v1"/><path d="M19 8v6"/><path d="M22 11h-6"/></svg>Friends</button>
+<button data-tab="shelves"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></svg>Shelves</button>
+</div></nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="shim.js"></script>
+<script src="app1.js"></script>
+<script src="app2.js"></script>
+<script src="app3.js"></script>
+<script src="app4.js"></script>
+</body>
+</html>
