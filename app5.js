@@ -60,3 +60,14 @@ step(2,'Sign in if it asks, then tap Export Library near the top.'),
 step(3,'Wait a minute. When a link that says “Your export from” and today’s date appears, tap it and choose Download. (No link yet? Refresh the page.)'),
 step(4,'Come back here, tap Choose Goodreads file, then Browse → Downloads → goodreads_library_export.csv.'));
 if(p&&p.tagName==='P')p.replaceWith(help);else h.after(help);return out};
+// ---------- sturdier prompt answers: read the box at tap time, show progress and real errors ----------
+const _vTalk1=vTalk;
+vTalk=function(){const out=_vTalk1();const c=club();if(S.talk!=='prompts'||!c)return out;
+for(const ta of out.querySelectorAll('textarea[id^="an-"]')){const qid=ta.id.slice(3),card=ta.closest('.card');if(!card)continue;
+const btn=[...card.querySelectorAll('button')].find(b=>b.textContent==='Share answer'||b.textContent==='Update');if(!btn)continue;
+const nb=btn.cloneNode(true);btn.replaceWith(nb);
+nb.addEventListener('click',async()=>{const t=document.getElementById(ta.id);const v=String((t&&t.value)||drafts[ta.id]||'').trim();if(!v){if(t)t.focus();return}
+nb.disabled=true;nb.textContent='Saving…';
+try{await db.doc('clubs/'+c.id+'/prompts/'+qid+'/answers/'+me).set({text:v,at:Date.now(),pct:progOf(me,c)});clr(ta.id);S.error='';S.toast='Answer shared'}
+catch(e){S.error='That answer didn’t save ('+((e&&e.message)||'unknown error')+'). Try again.'}render()})}
+return out};
