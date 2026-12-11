@@ -71,3 +71,16 @@ nb.disabled=true;nb.textContent='Saving…';
 try{await db.doc('clubs/'+c.id+'/prompts/'+qid+'/answers/'+me).set({text:v,at:Date.now(),pct:progOf(me,c)});clr(ta.id);S.error='';S.toast='Answer shared'}
 catch(e){S.error='That answer didn’t save ('+((e&&e.message)||'unknown error')+'). Try again.'}render()})}
 return out};
+// ---------- Vote: browse your Want to read shelf and suggest in one tap ----------
+const _vVote0=vVote;
+vVote=function(){const out=_vVote0();const c=club();if(!c||myStatus(c)!=='member')return out;
+const h=[...out.querySelectorAll('h2')].find(x=>x.textContent==='Find a book to suggest');if(!h)return out;
+const want=(S.shelves[me]||[]).filter(b=>b.status==='want').sort((a,b)=>(b.at||0)-(a.at||0));
+const picked=new Set(S.picks.map(p=>norm(p.title)));
+const card=el('div',{class:'card'},el('div',{class:'row between'},el('h2',{text:'From your Want to read'}),el('span',{class:'muted small',text:want.length+(want.length===1?' book':' books')})));
+if(!want.length)card.append(el('p',{class:'muted small',style:'margin:0',text:'Books on your Want to read shelf show up here, ready to suggest. Add some on the Shelves tab or import from Goodreads.'}),el('button',{class:'ghost',on:{click:()=>{S.tab='shelves';S.shelf='want';S.shelfView='';render();scrollTo(0,0)}}},'Go to my shelves'));
+else card.append(el('p',{class:'muted small',style:'margin:0',text:'Swipe to browse, then tap Suggest.'}),el('div',{style:'display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch'},...want.map(b=>{const isIn=picked.has(norm(b.title));
+return el('div',{style:'flex:none;width:96px;display:flex;flex-direction:column;gap:6px;scroll-snap-align:start'},cover(b.title,b.author||'',96,144,13),
+el('span',{class:'small',style:'font-weight:600;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden',text:b.title}),
+isIn?el('span',{class:'chip',style:'align-self:flex-start',text:'In the vote'}):el('button',{class:'ghost',style:'min-height:34px;font-size:13px;padding:0 8px',on:{click:e=>{e.currentTarget.disabled=true;e.currentTarget.textContent='Adding…';save(()=>db.doc('clubs/'+c.id+'/picks/'+rid()).set({title:b.title,author:b.author||'',by:me,at:Date.now()}))}}},'+ Suggest'))})));
+h.parentNode.before(card);return out};
