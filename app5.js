@@ -84,3 +84,9 @@ return el('div',{style:'flex:none;width:96px;display:flex;flex-direction:column;
 el('span',{class:'small',style:'font-weight:600;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden',text:b.title}),
 isIn?el('span',{class:'chip',style:'align-self:flex-start',text:'In the vote'}):el('button',{class:'ghost',style:'min-height:34px;font-size:13px;padding:0 8px',on:{click:e=>{e.currentTarget.disabled=true;e.currentTarget.textContent='Adding…';save(()=>db.doc('clubs/'+c.id+'/picks/'+rid()).set({title:b.title,author:b.author||'',by:me,at:Date.now()}))}}},'+ Suggest'))})));
 h.parentNode.before(card);return out};
+// ---------- update check: tell people when a new version is out ----------
+S.updateReady=false;
+async function checkUpdate(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();if(window.BC_VERSION&&j.v&&j.v!==window.BC_VERSION&&!S.updateReady){S.updateReady=true;render()}}catch(e){}}
+setInterval(checkUpdate,3*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
+const _render1=render;
+render=function(){_render1();if(S.updateReady)app.prepend(el('div',{class:'card',role:'status',style:'background:var(--plum);color:var(--onplum);flex-direction:row;align-items:center;justify-content:space-between;gap:12px'},el('span',{style:'font-weight:600',text:'A new version of Book Club is ready.'}),el('button',{style:'background:var(--gold);color:#2A1729;flex:none',on:{click:()=>location.reload()}},'Update now')))};

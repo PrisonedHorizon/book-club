@@ -89,11 +89,12 @@ input[type=range]{padding:0;border:0;accent-color:var(--plum);height:44px;backgr
 <button data-tab="shelves"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></svg>Shelves</button>
 </div></nav>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="shim.js"></script>
-<script src="app1.js"></script>
-<script src="app2.js"></script>
-<script src="app3.js"></script>
-<script src="app5.js"></script>
-<script src="app4.js"></script>
+<script>
+/* Always load the newest version: version.json is fetched fresh every time, and each script URL carries that version so old saved copies are never used. */
+(function(){var DEF=['shim.js','app1.js','app2.js','app3.js','app5.js','app4.js'];
+function load(v,files){var i=0;(function next(){if(i>=files.length)return;var s=document.createElement('script');s.src=files[i++]+'?v='+encodeURIComponent(v);s.onload=next;s.onerror=next;document.body.appendChild(s)})()}
+fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){window.BC_VERSION=j.v;load(j.v,j.files||DEF)}).catch(function(){load(String(Date.now()),DEF)});
+})();
+</script>
 </body>
 </html>
