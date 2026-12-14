@@ -23,6 +23,14 @@ async function names(ids: string[]) {
   for (const p of data ?? []) out[p.id] = p.name;
   return out;
 }
+async function blockersOf(uid: string) {
+  const { data } = await sb.from("docs").select("parent").eq("id", uid).like("parent", "data/blocks/%");
+  return new Set((data ?? []).map((r: any) => String(r.parent).split("/")[2]));
+}
+async function admins() {
+  const { data } = await sb.from("admins").select("user_id");
+  return (data ?? []).map((r: any) => r.user_id as string);
+}
 const first = (n?: string) => (n || "").trim().split(/\s+/)[0] || "";
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const when = (t: number) =>
@@ -37,7 +45,8 @@ async function buildMessages(type: string, path: string, d: any, od: any): Promi
     const cname = club?.name || "your club";
     if (seg.length === 4 && seg[2] === "chat" && type === "INSERT") {
       const by = d.by;
-      const ms = (await members(cid)).filter((x) => x !== by);
+      const blockers = await blockersOf(by);
+      const ms = (await members(cid)).filter((x) => x !== by && !blockers.has(x));
       const nm = await names([by, ...ms]);
       const text = String(d.text || "");
       const mentioned = ms.filter((m) => {
@@ -72,6 +81,10 @@ async function buildMessages(type: string, path: string, d: any, od: any): Promi
       if (d.voteEnds && d.voteEnds !== od?.voteEnds)
         msgs.push({ to: others, title: "Vote on the next book", body: `Voting in ${cname} closes ${when(+d.voteEnds)}.`, url: "?go=vote", tag: "vote-" + cid });
     }
+  } else if (seg[0] === "reports" && type === "INSERT") {
+    const nm = await names([d.by, d.user].filter(Boolean));
+    if (d.reason === "Contact") msgs.push({ to: await admins(), title: `Message from ${nm[d.by] || "a member"}`, body: String(d.text || "").slice(0, 160), url: "?go=reports", tag: "contact-" + seg[1] });
+    else msgs.push({ to: await admins(), title: "New report", body: `${nm[d.by] || "Someone"} reported ${d.user ? (nm[d.user] || "a member") + "’s" : "a"} post (${d.reason || "no reason"}). Tap to review.`, url: "?go=reports", tag: "report-" + seg[1] });
   } else if (seg[0] === "shares" && type === "INSERT") {
     const nm = await names([d.from]);
     msgs.push({ to: [d.to], title: `${nm[d.from] || "Someone"} shared a book`, body: `${d.title}${d.note ? ": “" + d.note + "”" : ""}`, url: "?go=friends", tag: "share-" + seg[1] });
