@@ -102,7 +102,8 @@ async function buildMessages(type: string, path: string, d: any, od: any): Promi
 async function prefsOf(ids: string[]) {
   const out: Record<string, any> = {};
   if (!ids.length) return out;
-  const { data } = await sb.from("docs").select("path,data").in("path", ids.map((id) => `data/users/${id}/prefs/alerts`));
+  const { data, error } = await sb.from("docs").select("path,data").in("path", ids.map((id) => `data/users/${id}/prefs/alerts`));
+  if (error) console.error("prefs lookup failed", error.message);
   for (const r of data ?? []) out[String(r.path).split("/")[2]] = r.data || {};
   return out;
 }
