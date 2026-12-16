@@ -49,7 +49,7 @@ else if(mode==='newpw'){if(pw.value.length<8)throw new Error('Use at least 8 cha
 btn.addEventListener('click',go);for(const i of[email,pw])i.addEventListener('keydown',e=>{if(e.key==='Enter')go()});
 const link=(t,m)=>h('button',{class:'link',on:{click:()=>authView(m)}},t);
 app.replaceChildren(h('div',{class:'stack'},
-h('div',{class:'stack',style:'gap:6px;padding-top:12px'},h('span',{class:'kick'},'Book Club'),h('h1',{},mode==='up'?'Join the book club':mode==='reset'?'Reset your password':mode==='newpw'?'Choose a new password':'Welcome back'),
+h('div',{class:'stack',style:'gap:6px;padding-top:12px'},h('span',{class:'kick'},'Bookmeet'),h('h1',{},mode==='up'?'Join the book club':mode==='reset'?'Reset your password':mode==='newpw'?'Choose a new password':'Welcome back'),
 h('p',{class:'muted',style:'margin:0'},mode==='up'?'Make a free account to find local clubs, vote on books and keep your shelves.':mode==='reset'?'Enter your email and we’ll send a link to choose a new password.':mode==='newpw'?'':'Sign in to get back to your club.')),
 h('div',{class:'card'},mode==='up'?h('label',{for:'au-name'},'Your name',name):'',mode!=='newpw'?h('label',{for:'au-email'},'Email',email):'',mode!=='reset'?h('label',{for:'au-pw'},mode==='newpw'?'New password':'Password',pw):'',btn,note),
 h('div',{class:'row',style:'justify-content:center;gap:16px'},mode==='up'?link('I already have an account','in'):link('New here? Make an account','up'),mode==='in'?link('Forgot password','reset'):mode!=='up'?link('Back to sign in','in'):'')));

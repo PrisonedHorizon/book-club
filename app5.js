@@ -37,7 +37,7 @@ function bellRow(){const n=unreadCount();
 const b=el('button',{class:'ghost','aria-label':n?n+' new notifications':'Notifications',style:'position:relative;width:44px;padding:0;border-radius:22px;display:grid;place-items:center',on:{click:openNotifs}});b.innerHTML=BELL;
 if(n)b.append(el('span',{style:'position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--clay);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;line-height:1',text:n>9?'9+':String(n)}));
 return el('div',{class:'row',style:'justify-content:flex-end;margin:-8px 0 -6px'},b)}
-function updateBadges(){const n=unreadCount();document.title=(n?'('+n+') ':'')+'Book Club';try{if(navigator.setAppBadge){n?navigator.setAppBadge(n).catch(()=>{}):navigator.clearAppBadge().catch(()=>{})}}catch(e){}}
+function updateBadges(){const n=unreadCount();document.title=(n?'('+n+') ':'')+'Bookmeet';try{if(navigator.setAppBadge){n?navigator.setAppBadge(n).catch(()=>{}):navigator.clearAppBadge().catch(()=>{})}}catch(e){}}
 const _render0=render;
 render=function(){watchSeen();
 if(S.tab==='notifs'&&S.profile&&!S.editing){for(const b of nav.querySelectorAll('button'))b.setAttribute('aria-current','false');app.replaceChildren(vNotifs());updateBadges();return}
@@ -89,4 +89,4 @@ S.updateReady=false;
 async function checkUpdate(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();if(window.BC_VERSION&&j.v&&j.v!==window.BC_VERSION&&!S.updateReady){S.updateReady=true;render()}}catch(e){}}
 setInterval(checkUpdate,3*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
 const _render1=render;
-render=function(){_render1();if(S.updateReady)app.prepend(el('div',{class:'card',role:'status',style:'background:var(--plum);color:var(--onplum);flex-direction:row;align-items:center;justify-content:space-between;gap:12px'},el('span',{style:'font-weight:600',text:'A new version of Book Club is ready.'}),el('button',{style:'background:var(--gold);color:#2A1729;flex:none',on:{click:()=>location.reload()}},'Update now')))};
+render=function(){_render1();if(S.updateReady)app.prepend(el('div',{class:'card',role:'status',style:'background:var(--plum);color:var(--onplum);flex-direction:row;align-items:center;justify-content:space-between;gap:12px'},el('span',{style:'font-weight:600',text:'A new version of Bookmeet is ready.'}),el('button',{style:'background:var(--gold);color:#2A1729;flex:none',on:{click:()=>location.reload()}},'Update now')))};

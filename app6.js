@@ -57,11 +57,11 @@ async function pushOff(){try{const reg=swReg||await navigator.serviceWorker.read
 function alertsCard(compact){const st=S.push.state;const card=el('div',{class:'card'},el('h2',{text:'Phone alerts'}));
 const note=t=>el('p',{class:'muted small',style:'margin:0',text:t});
 if(st==='on')card.append(note('On for this phone. You’ll get an alert for chat, mentions, new prompts, the next book, meetups, join requests, shared books and borrow requests.'),el('button',{class:'link',style:'align-self:flex-start;padding:0',on:{click:pushOff}},'Turn off on this phone'));
-else if(st==='needs-home')card.append(note('On iPhone, alerts only work when Book Club is on your home screen:'),
-el('div',{class:'small',text:'1. In Safari, tap the Share button (square with an arrow).'}),el('div',{class:'small',text:'2. Tap “Add to Home Screen”, then Add.'}),el('div',{class:'small',text:'3. Open Book Club from your home screen and turn alerts on here.'}),
+else if(st==='needs-home')card.append(note('On iPhone, alerts only work when Bookmeet is on your home screen:'),
+el('div',{class:'small',text:'1. In Safari, tap the Share button (square with an arrow).'}),el('div',{class:'small',text:'2. Tap “Add to Home Screen”, then Add.'}),el('div',{class:'small',text:'3. Open Bookmeet from your home screen and turn alerts on here.'}),
 note('Opened this from a text? Tap the compass or “Open in Safari” first.'));
-else if(st==='blocked')card.append(note('Alerts are blocked for this app. On iPhone: Settings → Notifications → Book Club → Allow Notifications. Then come back here.'));
-else if(st==='unsupported')card.append(note('This browser can’t show phone alerts. On iPhone, add Book Club to your home screen from Safari and open it from there.'));
+else if(st==='blocked')card.append(note('Alerts are blocked for this app. On iPhone: Settings → Notifications → Bookmeet → Allow Notifications. Then come back here.'));
+else if(st==='unsupported')card.append(note('This browser can’t show phone alerts. On iPhone, add Bookmeet to your home screen from Safari and open it from there.'));
 else if(st==='checking'||st==='working')card.append(note('Checking…'));
 else card.append(note('Get a buzz when someone mentions you, the club picks a book, or a meetup is planned.'),el('button',{on:{click:pushOn}},'Turn on phone alerts'),S.push.err?note('That didn’t work: '+S.push.err):'');
 return card}
