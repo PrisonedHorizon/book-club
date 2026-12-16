@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8A5B"/><stop offset="1" stop-color="#FF5E62"/></linearGradient></defs>
+<rect width="1024" height="1024" fill="url(#g)"/>
+<!-- steam pages -->
+<path d="M512 430 C470 398 410 388 340 394 L340 250 C410 244 470 256 512 290 Z" fill="#FFF4E6" opacity=".95"/>
+<path d="M512 430 C554 398 614 388 684 394 L684 250 C614 244 554 256 512 290 Z" fill="#FFE2C4" opacity=".95"/>
+<!-- mug -->
+<path d="M300 500 H700 V700 Q700 820 580 820 H420 Q300 820 300 700 Z" fill="#FFF4E6"/>
+<path d="M700 560 Q800 560 800 640 Q800 720 700 720" fill="none" stroke="#FFF4E6" stroke-width="44" stroke-linecap="round"/>
+<rect x="300" y="500" width="400" height="34" rx="17" fill="#FFD9BF"/>
+</svg>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Bookmeet</title>
 <meta name="description" content="Find a local book club, vote on the next book, keep your shelves and meet up.">
-<meta name="theme-color" content="#2A1729">
+<meta name="theme-color" content="#FF6F5E">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Bookmeet">
@@ -18,10 +18,10 @@
 /* VOICE everyday, warm
    IDEA a pocket club notebook: the shared book, the vote slip, the shelf
    PICTURE the current book drawn as a cover on the club card
-   COLOUR warm paper ground, plum ink, marigold and terracotta
+   COLOUR warm cream ground, coral ink (matches the Bookmeet mug icon, Dec 16), marigold accents
    TYPE Bricolage Grotesque + Inter (the look Roman approved in the mock-up)
    LAYOUT one phone-width column, tab bar fixed at the bottom */
-:root{color-scheme:light dark;--bg:light-dark(#F7F1EA,#1B1519);--card:light-dark(#FFFFFF,#272026);--ink:light-dark(#24201C,#F1E9E1);--soft:light-dark(#6B5E55,#B9ABA2);--line:light-dark(#E6D9CC,#3A3037);--plum:light-dark(#3B1F3A,#E7C6E2);--onplum:light-dark(#FBF4EC,#2A1729);--gold:#E9A23B;--goldsoft:light-dark(#FCE9C8,#4A3519);--tint:light-dark(#F3E8DC,#33292F);--clay:light-dark(#B4572E,#E8996F)}
+:root{color-scheme:light dark;--bg:light-dark(#FFF6EF,#1C1415);--card:light-dark(#FFFFFF,#2A1F20);--ink:light-dark(#2A1E1C,#F6EAE4);--soft:light-dark(#735E57,#C2ACA4);--line:light-dark(#F2DCCF,#3E2E2E);--plum:light-dark(#BF3840,#FF9A8B);--onplum:light-dark(#FFF8F2,#2A1416);--gold:#F2A33A;--goldsoft:light-dark(#FFE6D3,#4A2C1F);--tint:light-dark(#FCE8DD,#36282A);--clay:light-dark(#B4502E,#F0A07A);--hero:light-dark(linear-gradient(135deg,#FF8A5B,#E84A55),linear-gradient(135deg,#B8453A,#8E2F3A))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
@@ -50,8 +50,8 @@ label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;
 .chip{display:inline-block;font-size:12px;font-weight:600;padding:4px 9px;border-radius:999px;background:var(--tint);color:var(--soft)}
 .chip.gold{background:var(--goldsoft);color:var(--clay)}
 .cover{position:relative;flex:none;border-radius:4px 8px 8px 4px;box-shadow:inset 5px 0 0 rgba(0,0,0,.14);display:flex;flex-direction:column;justify-content:space-between;padding:10px;color:#2A1729;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;line-height:1.05;overflow:hidden}
-.hero{background:var(--plum);color:var(--onplum);border-radius:22px;padding:18px;display:flex;gap:16px}
-.hero h2{color:var(--onplum)}
+.hero{background:var(--hero);color:#FFF8F2;border-radius:22px;padding:18px;display:flex;gap:16px}
+.hero h2{color:#FFF8F2}.hero>.stack .kick{color:#FFF1C9!important}.hero>.stack span,.hero>.stack .muted{color:rgba(255,248,242,.92)}.hero>.stack button{background:#FFF8F2;color:#B8333B}
 .bar{height:8px;border-radius:4px;background:var(--tint);overflow:hidden}
 .bar>i{display:block;height:100%;background:var(--plum);border-radius:4px}
 .av{width:40px;height:40px;border-radius:20px;display:grid;place-items:center;color:#fff;font-weight:600;font-size:14px;flex:none}

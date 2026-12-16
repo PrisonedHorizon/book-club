@@ -52,10 +52,10 @@ function unlockOverlay(){const earned=earnedList();let seen=null;try{seen=JSON.p
 if(!Array.isArray(seen)){try{localStorage.setItem('bc-seen-'+me,JSON.stringify(earned.map(e=>e.id)))}catch(e){}return ''}
 const fresh=earned.filter(e=>!seen.includes(e.id));if(!fresh.length)return '';const p=fresh[0];
 const done=()=>{try{localStorage.setItem('bc-seen-'+me,JSON.stringify([...seen,p.id]))}catch(e){}render()};
-return el('div',{role:'dialog','aria-modal':'true','aria-label':'New keepsake',style:'position:fixed;inset:0;z-index:20;background:#2A1529;color:#FBF4EC;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:32px 24px;text-align:center'},
+return el('div',{role:'dialog','aria-modal':'true','aria-label':'New keepsake',style:'position:fixed;inset:0;z-index:20;background:#3A1A1E;color:#FBF4EC;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:32px 24px;text-align:center'},
 el('span',{style:'font-size:14px;font-weight:600;color:#E9A23B',text:'New keepsake'}),el('div',{class:'pop'},pinEl(p.id,p.icon,true,p.colors,200)),
 el('h1',{style:'color:#FBF4EC;font-size:34px',text:p.name}),el('p',{style:'margin:0;color:#E6D3E2;max-width:320px',text:p.how}),
-el('button',{style:'background:#E9A23B;color:#2A1529;min-width:240px;min-height:52px',on:{click:done}},'Add to my collection'),
+el('button',{style:'background:#E9A23B;color:#3A1A1E;min-width:240px;min-height:52px',on:{click:done}},'Add to my collection'),
 el('button',{class:'link',style:'color:#FBF4EC',on:{click:()=>{done();S.tab='shelves';S.shelfView='keepsakes';render()}}},'See my collection'))}
 
 // ---------- year in review ----------
